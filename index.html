@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豆包 Doubao - 字节跳动大模型</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#06B6D4',
+                        dark: '#1E293B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .gradient-text {
+                background: linear-gradient(135deg, #3B82F6, #8B5CF6, #06B6D4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Header -->
+    <header class="py-8 px-4">
+        <nav class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">豆</span>
+                </div>
+                <span class="font-bold text-xl text-dark">Doubao</span>
+            </div>
+            <div class="text-sm text-slate-500">
+                字节跳动 · 豆包大模型
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                <span class="gradient-text">豆包大模型</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 mb-8 max-w-3xl mx-auto">
+                字节跳动自研的新一代大语言模型，具备强大的多模态理解、代码生成与推理能力
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <span class="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                    <i class="fa fa-bolt mr-2"></i>多模态
+                </span>
+                <span class="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">
+                    <i class="fa fa-code mr-2"></i>代码能力
+                </span>
+                <span class="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium">
+                    <i class="fa fa-brain mr-2"></i>深度推理
+                </span>
+                <span class="px-4 py-2 bg-green-100 text-green-600 rounded-full text-sm font-medium">
+                    <i class="fa fa-globe mr-2"></i>超长上下文
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-3 text-dark">核心能力</h2>
+            <p class="text-slate-500 text-center mb-12">强大的多模态模型，覆盖多种应用场景</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa fa-eye text-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-dark">多模态理解</h3>
+                    <p class="text-slate-600 text-sm">支持图像、文本、语音等多种输入格式，深度理解复杂多媒体内容</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa fa-code text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-dark">代码生成</h3>
+                    <p class="text-slate-600 text-sm">精通多种编程语言，支持代码补全、解释、重构与调试</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa fa-lightbulb-o text-accent text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-dark">逻辑推理</h3>
+                    <p class="text-slate-600 text-sm">强大的数学推理、逻辑分析和复杂问题解决能力</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa fa-file-text-o text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-dark">超长上下文</h3>
+                    <p class="text-slate-600 text-sm">支持百万级 Token 上下文窗口，轻松处理长文档与代码库</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Versions -->
+    <section class="py-12 px-4 bg-white/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-3 text-dark">模型系列</h2>
+            <p class="text-slate-500 text-center mb-12">丰富的模型矩阵，满足不同场景需求</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200 card-hover">
+                    <div class="text-xs font-semibold text-primary uppercase tracking-wide mb-2">旗舰系列</div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Doubao Pro</h3>
+                    <p class="text-slate-600 text-sm mb-4">最强综合能力，适合复杂推理、深度研发和专业创作场景</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">上下文窗口</span>
+                            <span class="font-medium">128K+</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">多模态</span>
+                            <span class="text-green-500 font-medium"><i class="fa fa-check"></i> 支持</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-primary card-hover relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-white text-xs rounded-full">
+                        推荐
+                    </div>
+                    <div class="text-xs font-semibold text-secondary uppercase tracking-wide mb-2">专业系列</div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Doubao Ultra</h3>
+                    <p class="text-slate-600 text-sm mb-4">极致性能版本，优化推理深度和多模态理解精度</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">上下文窗口</span>
+                            <span class="font-medium">1M+</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">多模态</span>
+                            <span class="text-green-500 font-medium"><i class="fa fa-check"></i> 高级</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200 card-hover">
+                    <div class="text-xs font-semibold text-accent uppercase tracking-wide mb-2">轻量系列</div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Doubao Lite</h3>
+                    <p class="text-slate-600 text-sm mb-4">极速响应，高并发友好，适合对话类应用和大规模部署</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">上下文窗口</span>
+                            <span class="font-medium">32K</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">多模态</span>
+                            <span class="text-slate-400 font-medium"><i class="fa fa-times"></i> 文本</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-3 text-dark">竞品对比</h2>
+            <p class="text-slate-500 text-center mb-12">主流大模型能力横向对比</p>
+            
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">模型</th>
+                                <th class="px-6 py-4 text-center text-sm font-semibold text-slate-600">上下文</th>
+                                <th class="px-6 py-4 text-center text-sm font-semibold text-slate-600">多模态</th>
+                                <th class="px-6 py-4 text-center text-sm font-semibold text-slate-600">代码</th>
+                                <th class="px-6 py-4 text-center text-sm font-semibold text-slate-600">推理</th>
+                                <th class="px-6 py-4 text-center text-sm font-semibold text-slate-600">价格</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="bg-blue-50/50">
+                                <td class="px-6 py-4">
+                                    <span class="font-bold text-primary">Doubao Ultra</span>
+                                    <span class="text-xs ml-2 px-2 py-0.5 bg-primary/20 text-primary rounded-full">字节跳动</span>
+                                </td>
+                                <td class="px-6 py-4 text-center font-medium">1M+</td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-600 font-medium">有竞争力</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <span class="font-medium text-slate-700">GPT-4o</span>
+                                    <span class="text-xs ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full">OpenAI</span>
+                                </td>
+                                <td class="px-6 py-4 text-center font-medium">128K</td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></td>
+                                <td class="px-6 py-4 text-center text-orange-500 font-medium">较高</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <span class="font-medium text-slate-700">Claude 3 Opus</span>
+                                    <span class="text-xs ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full">Anthropic</span>
+                                </td>
+                                <td class="px-6 py-4 text-center font-medium">200K</td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i></td>
+                                <td class="px-6 py-4 text-center text-orange-500 font-medium">较高</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <span class="font-medium text-slate-700">DeepSeek V3</span>
+                                    <span class="text-xs ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full">深度求索</span>
+                                </td>
+                                <td class="px-6 py-4 text-center font-medium">128K</td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i><i class="fa fa-star-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></td>
+                                <td class="px-6 py-4 text-center text-green-500"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i></td>
+                                <td class="px-6 py-4 text-center text-green-600 font-medium">经济</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Access -->
+    <section class="py-12 px-4 bg-white/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-3 text-dark">API 接入</h2>
+            <p class="text-slate-500 text-center mb-12">快速接入，简单易用</p>
+            
+            <div class="bg-dark rounded-2xl p-8 shadow-xl max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                    <span class="ml-2 text-slate-400 text-sm">curl 示例</span>
+                </div>
+                <pre class="text-green-400 text-sm overflow-x-auto"><code>curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -d '{
+    "model": "doubao-pro-32k",
+    "messages": [{"role": "user", "content": "你好，豆包！"}]
+  }'</code></pre>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-rocket text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-dark mb-2">火山引擎接入</h3>
+                    <p class="text-slate-600 text-sm">通过火山引擎 Ark 平台获取 API Key 即可使用</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-book text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-dark mb-2">OpenAI 兼容</h3>
+                    <p class="text-slate-600 text-sm">完全兼容 OpenAI API 格式，无缝迁移现有代码</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-clock-o text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-dark mb-2">低延迟</h3>
+                    <p class="text-slate-600 text-sm">优化的推理性能，毫秒级响应体验</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-dark text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">豆</span>
+                    </div>
+                    <span class="font-bold text-lg">Doubao Research</span>
+                </div>
+                <div class="text-slate-400 text-sm text-center md:text-right">
+                    <p>信息来源：字节跳动官方文档、火山引擎平台</p>
+                    <p class="mt-1">
+                        Profile: <span class="text-white font-medium">test-bolt</span> · 
+                        Codename: <span class="text-white font-medium">Bolt</span>
+                    </p>
+                    <p class="mt-2 text-xs text-slate-500">
+                        调研时间：2026年5月
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
